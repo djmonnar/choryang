@@ -5,6 +5,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Loader2, Lock, RotateCcw, Save
 import { useRouter } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ProtectedRoute } from "@/components/admin/auth";
+import { RoomOpenPanel } from "@/components/admin/RoomOpenPanel";
 import type { Product, ProductCategory } from "@/types/product";
 import { productCategoryLabels } from "@/types/product";
 import type { Schedule } from "@/types/schedule";
@@ -186,6 +187,7 @@ export default function AdminSchedulesPage() {
   return (
     <ProtectedRoute>
       <AdminShell title="일정/회차 관리">
+        <RoomOpenPanel onDone={loadData} />
         <div className="mb-5 grid gap-3 rounded-lg border border-[#d8e5dd] bg-[#edf7f1] p-4 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <p className="font-bold text-[#24573a]">날짜를 누르면 그날의 예약 현황이 바로 보입니다.</p>
