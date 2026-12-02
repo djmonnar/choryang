@@ -4,6 +4,7 @@ import { CalendarCheck, LogOut, Menu, Search, UserRound, X } from "lucide-react"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NaverLoginButton } from "@/components/common/NaverLoginButton";
 import { cn } from "@/lib/utils/cn";
 import { withBasePath } from "@/lib/utils/publicPath";
 import type { PublicUser } from "@/types/user";
@@ -72,16 +73,7 @@ export function SiteHeader() {
       </button>
     </>
   ) : naverLoginEnabled ? (
-    <Link
-      href="/api/auth/naver/login"
-      className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#03a64b] transition hover:bg-[#03c75a]/10"
-      title="네이버 로그인"
-    >
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#03c75a] text-[11px] font-black text-white">
-        N
-      </span>
-      <span className="hidden xl:inline">로그인</span>
-    </Link>
+    <NaverLoginButton compact className="mr-1" />
   ) : null;
 
   return (
@@ -187,13 +179,7 @@ export function SiteHeader() {
                   </button>
                 </>
               ) : (
-                <Link
-                  href="/api/auth/naver/login"
-                  onClick={closeMenu}
-                  className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#03c75a] px-3 py-3 text-sm font-bold text-white"
-                >
-                  네이버 로그인
-                </Link>
+                <NaverLoginButton onClick={closeMenu} className="col-span-2 rounded-xl" />
               )
             ) : null}
             <Link
