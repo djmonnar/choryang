@@ -1,43 +1,96 @@
+import { MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { siteSettings } from "@/data/siteSettings";
+import { WaveDivider } from "@/components/common/WaveDivider";
+import { managerPhone, siteSettings } from "@/data/siteSettings";
 import { withBasePath } from "@/lib/utils/publicPath";
+
+const linkGroups: Array<{ title: string; links: Array<[string, string]> }> = [
+  {
+    title: "마을",
+    links: [
+      ["마을소개", "/about"],
+      ["체험상품", "/experiences"],
+      ["숙박·식사", "/stay-food"],
+      ["영상", "/videos"],
+      ["공지사항", "/notices"],
+    ],
+  },
+  {
+    title: "예약",
+    links: [
+      ["예약신청", "/reservation"],
+      ["예약조회", "/reservation/check"],
+      ["내 정보/예약", "/mypage"],
+      ["오시는 길", "/location"],
+    ],
+  },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#123822] text-white">
-      <div className="section-shell grid gap-8 py-10 md:grid-cols-[1fr_2fr_1fr]">
-        <div>
-          <img
-            src={withBasePath("/images/choryang/choryang-logo-wordmark.png")}
-            alt="다슬기초량마을 사천 농촌체험휴양마을"
-            className="h-auto w-60 rounded-md bg-white p-3 object-contain shadow-sm"
-          />
-          <p className="mt-4 text-xl font-black">다슬기초량마을</p>
-          <p className="mt-3 text-sm leading-6 text-white/75">청정 초량강과 함께하는 사천 농촌체험 휴양마을</p>
-        </div>
-        <div className="grid gap-3 text-sm text-white/80 sm:grid-cols-3">
-          {[
-            ["마을소개", "/about"],
-            ["체험상품", "/experiences"],
-            ["예약신청", "/reservation"],
-            ["숙박·식사", "/stay-food"],
-            ["영상", "/videos"],
-            ["오시는 길", "/location"],
-            ["관리자", "/admin"],
-            ["개인정보처리방침", "/privacy"],
-            ["이용약관", "/terms"],
-          ].map(([label, href]) => (
-            <Link key={href} href={href} className="hover:text-white">
-              {label}
+    <footer className="relative text-white">
+      <WaveDivider className="text-forest" />
+      <div className="bg-forest">
+        <div className="section-shell grid gap-10 pb-12 pt-6 md:grid-cols-[1.4fr_0.7fr_0.7fr_1.2fr]">
+          <div>
+            <Link href="/" className="inline-block rounded-2xl bg-cream px-4 py-3" aria-label="다슬기초량마을 홈">
+              <img
+                src={withBasePath("/images/choryang/choryang-logo-horizontal.png")}
+                alt="다슬기초량마을"
+                width={575}
+                height={187}
+                className="h-12 w-auto"
+              />
             </Link>
+            <p className="mt-5 font-serif text-xl font-bold leading-snug">맑은 초량강 곁, 다슬기초량마을</p>
+            <p className="mt-2 text-sm leading-6 text-white/65">청정 초량강과 함께하는 사천 농촌체험 휴양마을</p>
+          </div>
+          {linkGroups.map((group) => (
+            <div key={group.title}>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd3c0]">{group.title}</p>
+              <ul className="mt-4 grid gap-2.5 text-sm text-white/80">
+                {group.links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href} className="transition hover:text-white">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd3c0]">문의</p>
+            <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-white/80">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden /> {siteSettings.address}
+            </p>
+            <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-white/80">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden /> {siteSettings.managerName}{" "}
+              {managerPhone}
+            </p>
+            <a
+              href={`tel:${managerPhone.replace(/-/g, "")}`}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-forest transition hover:bg-sand"
+            >
+              <Phone className="h-4 w-4" /> 전화로 문의하기
+            </a>
+          </div>
         </div>
-        <div className="text-sm leading-6 text-white/75">
-          <p>{siteSettings.address}</p>
-          <p>
-            {siteSettings.managerName} {siteSettings.managerPhone}
-          </p>
-          <p className="mt-3">Project: choryang</p>
+        <div className="border-t border-white/10">
+          <div className="section-shell flex flex-wrap items-center justify-between gap-3 pb-28 pt-6 text-xs text-white/55 sm:pb-8">
+            <p>© {new Date().getFullYear()} 다슬기초량마을. All rights reserved.</p>
+            <nav className="flex gap-4" aria-label="정책">
+              <Link href="/privacy" className="hover:text-white">
+                개인정보처리방침
+              </Link>
+              <Link href="/terms" className="hover:text-white">
+                이용약관
+              </Link>
+              <Link href="/admin" className="hover:text-white">
+                관리자
+              </Link>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

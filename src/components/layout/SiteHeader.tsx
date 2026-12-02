@@ -1,8 +1,10 @@
 "use client";
 
-import { CalendarCheck, Menu, Search, X } from "lucide-react";
+import { CalendarCheck, LogOut, Menu, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils/cn";
 import { withBasePath } from "@/lib/utils/publicPath";
 import type { PublicUser } from "@/types/user";
 
@@ -16,7 +18,12 @@ const navItems = [
   ["공지사항", "/notices"],
 ];
 
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function SiteHeader() {
+  const pathname = usePathname() ?? "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [user, setUser] = useState<PublicUser | null>(null);
   const naverLoginEnabled = process.env.NEXT_PUBLIC_NAVER_LOGIN_ENABLED !== "false";
@@ -46,111 +53,158 @@ export function SiteHeader() {
     closeMenu();
   }
 
-  const authLinks = user ? (
+  const accountLink = user ? (
     <>
-      <Link href="/mypage" className="inline-flex items-center gap-2 rounded-md border border-[#d7ccb7] px-4 py-2 text-sm font-semibold text-[#3c4439]">
-        내 정보/예약
+      <Link
+        href="/mypage"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink transition hover:bg-sand"
+        title="내 정보/예약"
+      >
+        <UserRound className="h-4 w-4" /> <span className="hidden xl:inline">내 정보</span>
       </Link>
-      <button type="button" onClick={logout} className="inline-flex items-center gap-2 rounded-md bg-[#f4eee0] px-4 py-2 text-sm font-semibold text-[#24573a]">
-        로그아웃
+      <button
+        type="button"
+        onClick={logout}
+        className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted transition hover:bg-sand"
+        title="로그아웃"
+      >
+        <LogOut className="h-4 w-4" /> <span className="hidden xl:inline">로그아웃</span>
       </button>
     </>
   ) : naverLoginEnabled ? (
-    <Link href="/api/auth/naver/login" className="inline-flex items-center gap-2 rounded-md bg-[#03c75a] px-4 py-2 text-sm font-semibold text-white">
-      네이버 로그인
+    <Link
+      href="/api/auth/naver/login"
+      className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#03a64b] transition hover:bg-[#03c75a]/10"
+      title="네이버 로그인"
+    >
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#03c75a] text-[11px] font-black text-white">
+        N
+      </span>
+      <span className="hidden xl:inline">로그인</span>
     </Link>
   ) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e7decb] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="flex min-w-0 items-center" aria-label="다슬기초량마을 홈" onClick={closeMenu}>
-          <img
-            src={withBasePath("/images/choryang/choryang-logo-wordmark.png")}
-            alt="다슬기초량마을"
-            className="h-12 w-auto max-w-[210px] object-contain sm:h-14 sm:max-w-[270px]"
-          />
-        </Link>
-        <nav className="hidden items-center gap-5 text-sm font-semibold text-[#2f3b32] lg:flex xl:gap-8" aria-label="주요 메뉴">
-          {navItems.map(([label, href]) => (
-            <Link key={href} href={href} className="hover:text-[#1e7894]">
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="hidden gap-2 sm:flex">
-          {authLinks}
-          <Link href="/reservation/check" className="inline-flex items-center gap-2 rounded-md border border-[#d7ccb7] px-4 py-2 text-sm font-semibold text-[#3c4439]">
-            <Search className="h-4 w-4" /> 예약조회
+    <header className="sticky top-0 z-50 px-2 pt-3 sm:px-4">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-white/70 bg-white/85 shadow-[0_12px_32px_-16px_rgba(15,46,29,0.45)] backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between gap-2 pl-3 pr-2 sm:pl-4">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="다슬기초량마을 홈" onClick={closeMenu}>
+            <img
+              src={withBasePath("/images/choryang/choryang-logo-horizontal.png")}
+              alt="다슬기초량마을"
+              width={575}
+              height={187}
+              className="h-10 w-auto sm:h-11"
+            />
           </Link>
-          <Link href="/reservation" className="inline-flex items-center gap-2 rounded-md bg-[#24573a] px-4 py-2 text-sm font-semibold text-white">
-            <CalendarCheck className="h-4 w-4" /> 예약신청
-          </Link>
-        </div>
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#d7ccb7] text-[#24573a] transition hover:bg-[#f6f1e7] lg:hidden"
-          aria-label={isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-site-menu"
-          onClick={() => setIsMenuOpen((current) => !current)}
-        >
-          {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-      <div id="mobile-site-menu" className={`border-t border-[#e7decb] bg-white shadow-lg lg:hidden ${isMenuOpen ? "block" : "hidden"}`}>
-        <nav className="mx-auto grid w-full max-w-7xl gap-1 px-4 py-3 text-sm font-semibold text-[#2f3b32]" aria-label="모바일 메뉴">
-          {navItems.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-md px-3 py-3 hover:bg-[#f6f1e7] hover:text-[#1e7894]" onClick={closeMenu}>
-              {label}
-            </Link>
-          ))}
-        </nav>
-        {naverLoginEnabled ? (
-          <div className="mx-auto grid w-full max-w-7xl gap-2 px-4 pb-2">
-            {user ? (
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="/mypage"
-                  className="inline-flex items-center justify-center rounded-md border border-[#d7ccb7] px-3 py-3 text-sm font-semibold text-[#3c4439]"
-                  onClick={closeMenu}
-                >
-                  내 정보/예약
-                </Link>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="inline-flex items-center justify-center rounded-md bg-[#f4eee0] px-3 py-3 text-sm font-semibold text-[#24573a]"
-                >
-                  로그아웃
-                </button>
-              </div>
-            ) : (
+
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="주요 메뉴">
+            {navItems.map(([label, href]) => (
               <Link
-                href="/api/auth/naver/login"
-                className="inline-flex items-center justify-center rounded-md bg-[#03c75a] px-3 py-3 text-sm font-semibold text-white"
-                onClick={closeMenu}
+                key={href}
+                href={href}
+                aria-current={isActive(pathname, href) ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-3 py-2 text-[15px] font-semibold transition xl:px-3.5",
+                  isActive(pathname, href) ? "bg-leaf-soft text-leaf" : "text-ink/80 hover:bg-sand hover:text-ink",
+                )}
               >
-                네이버 로그인
+                {label}
               </Link>
-            )}
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <div className="hidden items-center sm:flex">{accountLink}</div>
+            <Link
+              href="/reservation/check"
+              className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-sm font-semibold text-ink transition hover:border-leaf hover:text-leaf sm:inline-flex"
+            >
+              <Search className="h-4 w-4" /> 예약조회
+            </Link>
+            <Link
+              href="/reservation"
+              className="hidden h-10 items-center gap-1.5 rounded-full bg-leaf px-4 text-sm font-bold text-white shadow-sm transition hover:bg-forest-soft sm:inline-flex"
+            >
+              <CalendarCheck className="h-4 w-4" /> 예약신청
+            </Link>
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-leaf transition hover:bg-sand lg:hidden"
+              aria-label={isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-site-menu"
+              onClick={() => setIsMenuOpen((current) => !current)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
-        ) : null}
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-2 px-4 pb-4">
-          <Link
-            href="/reservation/check"
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#d7ccb7] px-3 py-3 text-sm font-semibold text-[#3c4439]"
-            onClick={closeMenu}
-          >
-            <Search className="h-4 w-4" /> 예약조회
-          </Link>
-          <Link
-            href="/reservation"
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#24573a] px-3 py-3 text-sm font-semibold text-white"
-            onClick={closeMenu}
-          >
-            <CalendarCheck className="h-4 w-4" /> 예약신청
-          </Link>
+        </div>
+
+        <div
+          id="mobile-site-menu"
+          className={cn("border-t border-line px-3 pb-3 lg:hidden", isMenuOpen ? "block" : "hidden")}
+        >
+          <nav className="grid grid-cols-2 gap-1 py-3" aria-label="모바일 메뉴">
+            {navItems.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                aria-current={isActive(pathname, href) ? "page" : undefined}
+                className={cn(
+                  "rounded-xl px-3 py-3 text-[15px] font-semibold transition",
+                  isActive(pathname, href) ? "bg-leaf-soft text-leaf" : "text-ink hover:bg-sand",
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="grid grid-cols-2 gap-2">
+            {naverLoginEnabled ? (
+              user ? (
+                <>
+                  <Link
+                    href="/mypage"
+                    onClick={closeMenu}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-3 py-3 text-sm font-semibold text-ink"
+                  >
+                    <UserRound className="h-4 w-4" /> 내 정보/예약
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-sand px-3 py-3 text-sm font-semibold text-leaf"
+                  >
+                    <LogOut className="h-4 w-4" /> 로그아웃
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/api/auth/naver/login"
+                  onClick={closeMenu}
+                  className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#03c75a] px-3 py-3 text-sm font-bold text-white"
+                >
+                  네이버 로그인
+                </Link>
+              )
+            ) : null}
+            <Link
+              href="/reservation/check"
+              onClick={closeMenu}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-3 py-3 text-sm font-semibold text-ink"
+            >
+              <Search className="h-4 w-4" /> 예약조회
+            </Link>
+            <Link
+              href="/reservation"
+              onClick={closeMenu}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-3 text-sm font-bold text-white"
+            >
+              <CalendarCheck className="h-4 w-4" /> 예약신청
+            </Link>
+          </div>
         </div>
       </div>
     </header>

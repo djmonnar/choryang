@@ -13,10 +13,7 @@ export function ExperienceList() {
   const products = useMemo(
     () =>
       seedProducts.filter(
-        (product) =>
-          product.visible &&
-          product.bookingEnabled &&
-          (category === "all" || product.category === category),
+        (product) => product.visible && product.bookingEnabled && (category === "all" || product.category === category),
       ),
     [category],
   );
@@ -26,7 +23,7 @@ export function ExperienceList() {
       <div className="flex flex-wrap gap-2">
         {categories.map((item) => (
           <button
-            className={`rounded-md border px-4 py-2 text-sm font-bold ${category === item ? "border-[#24573a] bg-[#24573a] text-white" : "border-[#d8cdb9] bg-white text-[#354037]"}`}
+            className={`rounded-full border px-4 py-2 text-sm font-bold transition ${category === item ? "border-leaf bg-leaf text-white shadow-sm" : "border-line bg-white text-ink hover:border-leaf hover:text-leaf"}`}
             key={item}
             onClick={() => setCategory(item)}
             type="button"
@@ -35,7 +32,7 @@ export function ExperienceList() {
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <ExperienceCard key={product.id} product={product} />
         ))}

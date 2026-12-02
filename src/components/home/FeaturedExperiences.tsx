@@ -41,9 +41,9 @@ export function FeaturedExperiences() {
 
   if (loading) {
     return (
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="h-80 animate-pulse rounded-lg border border-[#e6dcc9] bg-white shadow-sm" />
+          <div key={index} className="h-[26rem] animate-pulse rounded-2xl bg-sand/70" />
         ))}
       </div>
     );
@@ -54,11 +54,15 @@ export function FeaturedExperiences() {
   }
 
   if (products.length === 0) {
-    return <p className="mt-8 rounded-lg bg-[#f8f1e3] px-4 py-3 text-sm font-semibold text-[#5f675a]">현재 노출 중인 대표 체험이 없습니다.</p>;
+    return (
+      <p className="mt-8 rounded-lg bg-[#f8f1e3] px-4 py-3 text-sm font-semibold text-[#5f675a]">
+        현재 노출 중인 대표 체험이 없습니다.
+      </p>
+    );
   }
 
   return (
-    <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {products.map((product) => (
         <ExperienceCard key={product.id} product={product} compact />
       ))}
