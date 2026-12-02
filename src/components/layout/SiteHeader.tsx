@@ -86,15 +86,21 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 px-2 pt-3 sm:px-4">
-      <div className="mx-auto max-w-7xl rounded-2xl border border-white/70 bg-white/85 shadow-[0_12px_32px_-16px_rgba(15,46,29,0.45)] backdrop-blur-md">
-        <div className="flex h-16 items-center justify-between gap-2 pl-3 pr-2 sm:pl-4">
-          <Link href="/" className="flex shrink-0 items-center" aria-label="다슬기초량마을 홈" onClick={closeMenu}>
+      <div className="mx-auto max-w-7xl rounded-2xl border border-line/60 bg-white shadow-[0_12px_32px_-16px_rgba(15,46,29,0.45)]">
+        <div className="flex h-16 items-center justify-between gap-2 pl-2 pr-2 sm:pl-3">
+          <Link
+            href="/"
+            className="flex h-16 shrink-0 items-center overflow-hidden"
+            aria-label="다슬기초량마을 홈"
+            onClick={closeMenu}
+          >
+            {/* 원본 로고 파일의 위아래 흰 여백은 헤더 높이 밖으로 잘려 보이지 않습니다 */}
             <img
-              src={withBasePath("/images/choryang/choryang-logo-horizontal.png")}
+              src={withBasePath("/images/choryang/choryang-logo-wordmark.png")}
               alt="다슬기초량마을"
-              width={575}
-              height={187}
-              className="h-10 w-auto sm:h-11"
+              width={666}
+              height={375}
+              className="h-[88px] w-auto max-w-none sm:h-[96px]"
             />
           </Link>
 

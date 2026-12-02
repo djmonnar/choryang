@@ -33,13 +33,13 @@ export function SiteFooter() {
       <div className="bg-forest">
         <div className="section-shell grid gap-10 pb-12 pt-6 md:grid-cols-[1.4fr_0.7fr_0.7fr_1.2fr]">
           <div>
-            <Link href="/" className="inline-block rounded-2xl bg-cream px-4 py-3" aria-label="다슬기초량마을 홈">
+            <Link href="/" className="inline-block rounded-2xl bg-white p-2" aria-label="다슬기초량마을 홈">
               <img
-                src={withBasePath("/images/choryang/choryang-logo-horizontal.png")}
+                src={withBasePath("/images/choryang/choryang-logo-wordmark.png")}
                 alt="다슬기초량마을"
-                width={575}
-                height={187}
-                className="h-12 w-auto"
+                width={666}
+                height={375}
+                className="h-auto w-56 object-contain"
               />
             </Link>
             <p className="mt-5 font-serif text-xl font-bold leading-snug">맑은 초량강 곁, 다슬기초량마을</p>
