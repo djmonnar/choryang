@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/common/PageHero";
 import { PhotoGallery } from "@/components/common/PhotoGallery";
 import { RefundPolicyCard } from "@/components/common/RefundPolicyCard";
+import { VideoCard } from "@/components/common/VideoCard";
 import { productGalleries } from "@/data/media";
+import { getExperienceVideo } from "@/data/videos";
 import { seedProducts } from "@/data/seedProducts";
 import { managerPhone } from "@/data/siteSettings";
 import { formatPrice } from "@/lib/utils/format";
@@ -27,6 +29,7 @@ export default async function ExperienceDetailPage({ params }: { params: Promise
   if (!product) notFound();
 
   const gallery = productGalleries[product.id];
+  const video = getExperienceVideo(product.id);
   const facts = [
     { icon: Tag, label: "가격", value: formatPrice(product), accent: true },
     {
@@ -62,6 +65,7 @@ export default async function ExperienceDetailPage({ params }: { params: Promise
               </div>
             ))}
           </dl>
+          {video ? <VideoCard video={video} className="mt-5" /> : null}
           <div className="mt-5 rounded-2xl bg-sand/70 p-6 text-sm leading-7 text-[#5f4f33]">
             <p className="font-bold text-ink">준비물 · 유의사항</p>
             <p className="mt-2">{product.caution}</p>

@@ -36,7 +36,13 @@ const highlights = [
   { icon: ShieldCheck, title: "확인 후 확정", text: "운영 가능 여부와 결제 확인 후 예약이 확정됩니다." },
 ];
 
-const seasons = [
+const seasons: Array<{
+  name: string;
+  label: string;
+  programs: string;
+  image: string;
+  video?: { href: string; label: string };
+}> = [
   {
     name: "봄",
     label: "Spring",
@@ -54,6 +60,7 @@ const seasons = [
     label: "Autumn",
     programs: "알밤체험 · 도토리묵 · 벼 탈곡",
     image: "/images/choryang/experience-chestnut.jpg",
+    video: { href: "/videos#experience", label: "알밤 체험 영상" },
   },
   {
     name: "연중",
@@ -166,7 +173,7 @@ export default function Home() {
           </Reveal>
           <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {seasons.map((season, index) => (
-              <Reveal key={season.name} delay={index * 90}>
+              <Reveal key={season.name} delay={index * 90} className="relative">
                 <Link
                   href="/experiences"
                   className="group relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl p-4 text-white shadow-[0_24px_50px_-30px_rgba(15,46,29,0.7)] sm:p-6"
@@ -188,6 +195,15 @@ export default function Home() {
                   <p className="mt-1 font-serif text-3xl font-bold sm:text-4xl">{season.name}</p>
                   <p className="mt-2 text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">{season.programs}</p>
                 </Link>
+                {season.video ? (
+                  <Link
+                    href={season.video.href}
+                    aria-label={season.video.label}
+                    className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[11px] font-bold text-forest shadow-sm backdrop-blur transition hover:bg-white sm:right-4 sm:top-4 sm:px-3 sm:text-xs"
+                  >
+                    <PlayCircle className="h-3.5 w-3.5" aria-hidden /> 영상
+                  </Link>
+                ) : null}
               </Reveal>
             ))}
           </div>

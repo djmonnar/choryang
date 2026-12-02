@@ -1,4 +1,4 @@
-export type VideoCategory = "village" | "food" | "nearby";
+export type VideoCategory = "village" | "experience" | "food" | "nearby";
 
 export interface SiteVideo {
   id: string;
@@ -18,6 +18,7 @@ export const heroVideo = {
 
 export const videoCategoryLabels: Record<VideoCategory, string> = {
   village: "마을 소개",
+  experience: "체험 현장",
   food: "마을 밥상",
   nearby: "주변 볼거리",
 };
@@ -32,6 +33,17 @@ export const siteVideos: SiteVideo[] = [
     poster: "/videos/posters/village-promo.jpg",
     duration: "1:43",
     place: "다슬기초량마을",
+  },
+  {
+    id: "chestnut",
+    title: "가을 알밤 체험",
+    description:
+      "작은 손으로 밤을 만져 보고, 집게로 알밤을 찾아 담고, 선생님과 함께 구워 맛보는 가을 알밤 체험 현장입니다. 점심 시간과 하동 북천 코스모스 나들이까지 하루를 담았어요.",
+    category: "experience",
+    src: "/videos/experience-chestnut.mp4",
+    poster: "/videos/posters/experience-chestnut.jpg",
+    duration: "0:56",
+    place: "알밤 체험 · 가을",
   },
   {
     id: "food",
@@ -114,6 +126,16 @@ export const siteVideos: SiteVideo[] = [
     place: "주변 볼거리",
   },
 ];
+
+/** 체험 상품 상세 화면에 함께 보여 줄 영상 (상품 id → 영상 id) */
+const experienceVideoIds: Record<string, string> = {
+  chestnut: "chestnut",
+};
+
+export function getExperienceVideo(productId: string) {
+  const videoId = experienceVideoIds[productId];
+  return videoId ? getVideo(videoId) : null;
+}
 
 export function getVideo(id: string) {
   const video = siteVideos.find((item) => item.id === id);
