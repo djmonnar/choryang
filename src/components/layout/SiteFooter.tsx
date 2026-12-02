@@ -1,6 +1,7 @@
 import { MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { WaveDivider } from "@/components/common/WaveDivider";
+import { businessIdentity } from "@/data/businessIdentity";
 import { managerPhone, siteSettings } from "@/data/siteSettings";
 import { withBasePath } from "@/lib/utils/publicPath";
 
@@ -76,6 +77,37 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+        {businessIdentity ? (
+          <section aria-labelledby="footer-business-title" className="border-t border-white/10">
+            <div className="section-shell py-6 text-xs leading-6 text-white/60">
+              <h2 id="footer-business-title" className="mb-1.5 font-bold text-white/85">
+                사업자 정보
+              </h2>
+              <p className="flex flex-wrap gap-x-4 gap-y-0.5">
+                <span className="break-keep">상호: {businessIdentity.businessName}</span>
+                <span>대표자: {businessIdentity.representativeName}</span>
+                <span>사업자등록번호: {businessIdentity.businessRegistrationNumber}</span>
+                {businessIdentity.mailOrderRegistration ? (
+                  <span>통신판매업 신고번호: {businessIdentity.mailOrderRegistration}</span>
+                ) : null}
+                <span className="break-keep">사업장 주소: {businessIdentity.businessAddress}</span>
+                <span>
+                  사업장 전화:{" "}
+                  <a
+                    href={`tel:${businessIdentity.businessPhone}`}
+                    className="underline underline-offset-4 hover:text-white"
+                  >
+                    {businessIdentity.businessPhone}
+                  </a>
+                </span>
+                {businessIdentity.supportEmail ? (
+                  <span className="break-words">고객 문의 이메일: {businessIdentity.supportEmail}</span>
+                ) : null}
+                <span>호스팅 서비스 제공자: Vercel Inc.</span>
+              </p>
+            </div>
+          </section>
+        ) : null}
         <div className="border-t border-white/10">
           <div className="section-shell flex flex-wrap items-center justify-between gap-3 pb-28 pt-6 text-xs text-white/55 sm:pb-8">
             <p>© {new Date().getFullYear()} 다슬기초량마을. All rights reserved.</p>

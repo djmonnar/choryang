@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/common/SectionHeader";
+import { businessIdentity } from "@/data/businessIdentity";
 import { siteSettings } from "@/data/siteSettings";
 
 const sections = [
@@ -49,12 +50,28 @@ const sections = [
   },
   {
     title: "7. 운영자 정보",
-    body: [
-      "서비스명: 다슬기초량마을 체험 예약 홈페이지",
-      `운영 장소: ${siteSettings.address}`,
-      `예약 및 이용 문의: ${siteSettings.managerName} ${siteSettings.managerPhone}`,
-      "사업자 및 통신판매 관련 세부 정보는 마을 운영 정보 정비 후 홈페이지에 순차적으로 안내합니다.",
-    ],
+    // 사업자 정보는 Vercel Production 환경변수 SITE_BUSINESS_IDENTITY에서 읽습니다.
+    body: businessIdentity
+      ? [
+          "서비스명: 다슬기초량마을 체험 예약 홈페이지",
+          `상호: ${businessIdentity.businessName}`,
+          `대표자: ${businessIdentity.representativeName}`,
+          `사업자등록번호: ${businessIdentity.businessRegistrationNumber}`,
+          `사업장 주소: ${businessIdentity.businessAddress}`,
+          `사업장 전화: ${businessIdentity.businessPhone}`,
+          ...(businessIdentity.mailOrderRegistration
+            ? [`통신판매업 신고번호: ${businessIdentity.mailOrderRegistration}`]
+            : []),
+          ...(businessIdentity.supportEmail ? [`고객 문의 이메일: ${businessIdentity.supportEmail}`] : []),
+          `방문 안내 주소: ${siteSettings.address}`,
+          `예약 및 이용 문의: ${siteSettings.managerName} ${siteSettings.managerPhone}`,
+        ]
+      : [
+          "서비스명: 다슬기초량마을 체험 예약 홈페이지",
+          `운영 장소: ${siteSettings.address}`,
+          `예약 및 이용 문의: ${siteSettings.managerName} ${siteSettings.managerPhone}`,
+          "사업자 및 통신판매 관련 세부 정보는 마을 운영 정보 정비 후 홈페이지에 순차적으로 안내합니다.",
+        ],
   },
 ];
 
