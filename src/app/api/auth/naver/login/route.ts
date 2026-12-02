@@ -18,6 +18,8 @@ export async function GET(request: Request) {
   authorizationUrl.searchParams.set("client_id", clientId);
   authorizationUrl.searchParams.set("redirect_uri", getCallbackUrl(request));
   authorizationUrl.searchParams.set("state", state);
+  // ?reprompt=1: 이미 동의한 계정에도 정보 제공 동의 화면을 다시 보여 달라고 요청합니다 (검수 캡처용)
+  if (requestUrl.searchParams.get("reprompt") === "1") authorizationUrl.searchParams.set("auth_type", "reprompt");
 
   const response = NextResponse.redirect(authorizationUrl);
   response.cookies.set(naverStateCookieName, state, getNaverStateCookieOptions());
