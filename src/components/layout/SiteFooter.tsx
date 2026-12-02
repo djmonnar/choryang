@@ -118,6 +118,9 @@ export function SiteFooter() {
               <Link href="/terms" className="hover:text-white">
                 이용약관
               </Link>
+              <Link href="/terms#refund" className="hover:text-white">
+                취소·환불 규정
+              </Link>
               <Link href="/admin" className="hover:text-white">
                 관리자
               </Link>

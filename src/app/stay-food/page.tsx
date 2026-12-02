@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/common/PageHero";
 import { PhotoGallery } from "@/components/common/PhotoGallery";
+import { RefundPolicyCard } from "@/components/common/RefundPolicyCard";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { VideoCard } from "@/components/common/VideoCard";
 import { StayFoodCatalog } from "@/components/stay-food/StayFoodCatalog";
@@ -24,6 +25,7 @@ export default function StayFoodPage() {
 
       <div className="section-shell pb-6 pt-4">
         <StayFoodCatalog />
+        <RefundPolicyCard className="mt-12 max-w-2xl" />
       </div>
 
       <section className="mt-16 bg-white py-16 sm:py-20">

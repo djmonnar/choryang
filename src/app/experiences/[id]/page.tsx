@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/common/PageHero";
 import { PhotoGallery } from "@/components/common/PhotoGallery";
+import { RefundPolicyCard } from "@/components/common/RefundPolicyCard";
 import { productGalleries } from "@/data/media";
 import { seedProducts } from "@/data/seedProducts";
 import { managerPhone } from "@/data/siteSettings";
@@ -66,6 +67,7 @@ export default async function ExperienceDetailPage({ params }: { params: Promise
             <p className="mt-2">{product.caution}</p>
             <p className="mt-1">체험은 계절 및 마을 사정에 따라 변동될 수 있습니다.</p>
           </div>
+          <RefundPolicyCard className="mt-5" />
           {gallery ? (
             <div className="mt-12">
               <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">{product.name} 사진</h2>

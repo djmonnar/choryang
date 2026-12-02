@@ -1,6 +1,6 @@
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { businessIdentity } from "@/data/businessIdentity";
-import { siteSettings } from "@/data/siteSettings";
+import { refundPolicy, siteSettings } from "@/data/siteSettings";
 
 const sections = [
   {
@@ -34,8 +34,12 @@ const sections = [
     ],
   },
   {
+    id: "refund",
     title: "5. 취소 및 환불",
     body: [
+      "체험·숙박 예약을 취소하면 이용일을 기준으로 다음과 같이 환불합니다.",
+      ...refundPolicy.tiers.map((tier) => `${tier.when}: ${tier.refund}`),
+      ...refundPolicy.notes,
       "예약신청, 관리자확인중, 결제요청, 입금대기 상태의 예약은 고객이 홈페이지에서 취소 요청할 수 있으며, 취소 시 해당 회차의 예약 가능 인원이 복구됩니다.",
       "결제완료 또는 예약확정 상태의 예약은 환불 요청으로 접수되며, 운영자가 결제 내역과 체험 일정, 환불 계좌 정보를 확인한 뒤 환불 가능 여부와 방법을 안내합니다.",
       "체험완료, 예약취소, 환불완료 상태의 예약은 홈페이지에서 추가 취소 요청을 할 수 없습니다.",
@@ -91,7 +95,11 @@ export default function TermsPage() {
       <section className="section-shell py-12">
         <div className="grid gap-5">
           {sections.map((section) => (
-            <article key={section.title} className="rounded-lg border border-[#e4d9c5] bg-white p-6 shadow-sm">
+            <article
+              key={section.title}
+              id={section.id}
+              className="scroll-mt-28 rounded-lg border border-[#e4d9c5] bg-white p-6 shadow-sm"
+            >
               <h2 className="text-xl font-bold text-[#24573a]">{section.title}</h2>
               <div className="mt-4 grid gap-3 text-sm leading-7 text-[#4f5d55]">
                 {section.body.map((paragraph) => (
