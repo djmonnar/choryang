@@ -11,6 +11,7 @@ const nav = [
   ["일정관리", "/admin/schedules"],
   ["결제관리", "/admin/payments"],
   ["공지관리", "/admin/notices"],
+  ["관리자 관리", "/admin/admins"],
   ["설정", "/admin/settings"],
 ];
 

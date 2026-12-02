@@ -87,6 +87,8 @@ npm run seed:firestore
 - 기본: **네이버 계정으로 관리자 로그인**. Firestore `admins` 컬렉션에 등록된 계정만 관리자가 됩니다.
   - 문서 ID = 네이버 계정 이메일(소문자) 또는 회원번호(`users` 문서 ID). 필드는 아무거나 하나(예: `memo`).
   - 등록 안 된 계정으로 로그인하면 `/admin/login` 화면에 등록할 이메일·회원번호가 복사 버튼과 함께 나옵니다.
+  - 첫 관리자만 Firebase 콘솔에서 등록하고, 그 뒤로는 `/admin/admins`(관리자 관리)에서 추가·중지·삭제합니다.
+    본인 계정은 중지·삭제할 수 없고, 사용 중인 관리자가 0명이 되는 변경도 막혀 있습니다. 모든 변경은 `adminLogs`에 남습니다.
   - 문서를 지우거나 `disabled: true`를 넣으면 다음 요청부터 바로 권한이 빠집니다.
   - 관리자 쿠키 서명은 `ADMIN_SECRET` → `AUTH_SESSION_SECRET` → `NAVER_CLIENT_SECRET` 순서로 있는 값을 씁니다.
   - `firestore.rules`가 브라우저의 직접 읽기·쓰기를 모두 막아야 합니다(서버 Admin SDK만 접근).

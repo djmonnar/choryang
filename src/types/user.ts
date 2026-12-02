@@ -7,6 +7,8 @@ export interface ChoryangUser {
   name?: string;
   nickname?: string;
   email?: string;
+  /** email을 소문자로 맞춘 값 (관리자 명단 조회용) */
+  emailLower?: string;
   mobile?: string;
   profileImage?: string;
   disconnectedAt?: string;

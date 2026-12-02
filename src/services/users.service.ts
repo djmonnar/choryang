@@ -13,6 +13,8 @@ function profileToUserFields(profile: NaverProfile) {
     name: profile.name ?? "",
     nickname: profile.nickname ?? "",
     email: profile.email ?? "",
+    // 관리자 명단(admins 문서 ID는 소문자 이메일)과 대소문자 구분 없이 맞춰 보기 위한 값
+    emailLower: (profile.email ?? "").trim().toLowerCase(),
     mobile: profile.mobile ?? "",
     profileImage: profile.profile_image ?? "",
   };

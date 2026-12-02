@@ -1,8 +1,15 @@
+"use client";
+
 import { CalendarCheck, Phone, Search } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { managerPhone } from "@/data/siteSettings";
 
 export function MobileBookingBar() {
+  const pathname = usePathname() ?? "/";
+  // 관리자 화면에서는 손님용 예약 바가 입력 칸과 버튼을 가리므로 숨깁니다.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+
   return (
     <div className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-[auto_1fr_1fr] gap-2 rounded-2xl border border-white/70 bg-white/90 p-2 shadow-[0_16px_40px_-14px_rgba(15,46,29,0.55)] backdrop-blur-md sm:hidden">
       <a

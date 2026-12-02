@@ -88,7 +88,12 @@ export default function AdminLoginPage() {
                 {naverUser.email ? ` (${naverUser.email})` : ""}
               </p>
             ) : null}
-            <ol className="mt-3 list-decimal space-y-1 pl-5 text-[#4b544d]">
+            <p className="mt-3 text-[#4b544d]">
+              <b>이미 관리자가 있으면</b> 아래 이메일을 그 관리자에게 보내 ‘관리자 관리’ 화면에서 추가해 달라고 하세요.
+              <br />
+              <b>첫 관리자라면</b> Firebase 콘솔에서 직접 등록합니다.
+            </p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-[#4b544d]">
               <li>
                 <a href={firebaseConsoleUrl} target="_blank" rel="noreferrer" className="font-bold text-[#1e7894] underline">
                   Firebase 콘솔 <ExternalLink className="inline h-3.5 w-3.5" />
