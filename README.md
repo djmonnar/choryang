@@ -84,7 +84,13 @@ npm run seed:firestore
 ## 관리자 로그인
 
 - URL: `/admin/login`
-- `ADMIN_SECRET` 비밀키 로그인 또는 `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH` 로그인을 사용합니다.
+- 기본: **네이버 계정으로 관리자 로그인**. Firestore `admins` 컬렉션에 등록된 계정만 관리자가 됩니다.
+  - 문서 ID = 네이버 계정 이메일(소문자) 또는 회원번호(`users` 문서 ID). 필드는 아무거나 하나(예: `memo`).
+  - 등록 안 된 계정으로 로그인하면 `/admin/login` 화면에 등록할 이메일·회원번호가 복사 버튼과 함께 나옵니다.
+  - 문서를 지우거나 `disabled: true`를 넣으면 다음 요청부터 바로 권한이 빠집니다.
+  - 관리자 쿠키 서명은 `ADMIN_SECRET` → `AUTH_SESSION_SECRET` → `NAVER_CLIENT_SECRET` 순서로 있는 값을 씁니다.
+  - `firestore.rules`가 브라우저의 직접 읽기·쓰기를 모두 막아야 합니다(서버 Admin SDK만 접근).
+- 예비: Vercel에 `ADMIN_SECRET`이 있으면 비밀키 로그인, `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`가 있으면 이메일 로그인도 됩니다.
 - `ADMIN_PASSWORD_HASH`는 비밀번호의 SHA-256 16진수 값입니다.
 - 관리자 API는 서버의 httpOnly admin session cookie가 없으면 `401`을 반환합니다.
 
