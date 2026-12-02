@@ -115,6 +115,43 @@ textarea {
   }
 }
 
+/* 메인 팝업: 화면 높이에 맞춰 이미지 + 하단 안내/버튼(약 140px)이 한 화면에 들어오도록 폭을 계산합니다. */
+.main-popup {
+  width: min(420px, calc(100vw - 32px), calc((100vh - 140px) * var(--popup-ratio, 0.58)));
+  width: min(420px, calc(100vw - 32px), calc((100dvh - 140px) * var(--popup-ratio, 0.58)));
+  min-width: min(240px, calc(100vw - 32px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popup-backdrop {
+    animation: popup-fade-in 0.25s ease-out both;
+  }
+
+  .popup-enter {
+    animation: popup-rise-in 0.3s ease-out both;
+  }
+}
+
+@keyframes popup-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popup-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .section-shell {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;

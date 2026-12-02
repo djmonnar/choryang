@@ -2,6 +2,7 @@ import { ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, CreditCard, Map
 import Link from "next/link";
 import { FeaturedExperiences } from "@/components/home/FeaturedExperiences";
 import { Hero } from "@/components/home/Hero";
+import { MainPopup } from "@/components/home/MainPopup";
 import { NaverMap } from "@/components/common/NaverMap";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { managerPhone, siteSettings } from "@/data/siteSettings";
@@ -20,6 +21,7 @@ const steps = [
 export default function Home() {
   return (
     <main>
+      <MainPopup />
       <Hero />
 
       <section className="border-y border-[#e6dcc9] bg-white/75 py-5">
