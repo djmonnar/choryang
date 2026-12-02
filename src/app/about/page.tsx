@@ -1,4 +1,6 @@
+import { PhotoGallery } from "@/components/common/PhotoGallery";
 import { SectionHeader } from "@/components/common/SectionHeader";
+import { facilityGallery } from "@/data/media";
 import { withBasePath } from "@/lib/utils/publicPath";
 
 export default function AboutPage() {
@@ -26,6 +28,17 @@ export default function AboutPage() {
             <p className="mt-3 leading-7 text-[#5d665e]">{text}</p>
           </article>
         ))}
+      </section>
+      <section className="border-t border-[#e7decb] bg-white py-12 sm:py-16">
+        <div className="section-shell">
+          <SectionHeader
+            align="left"
+            eyebrow="Facilities"
+            title="마을 시설 둘러보기"
+            description="교육장과 하천 생태 체험 교육장, 도농교류센터, 마을 식당, 축제장과 편백숲까지 체험과 단체 일정에 쓰이는 공간입니다."
+          />
+          <PhotoGallery photos={facilityGallery} showCaptions className="mt-8 grid-cols-2 md:grid-cols-3 lg:grid-cols-5" />
+        </div>
       </section>
     </main>
   );

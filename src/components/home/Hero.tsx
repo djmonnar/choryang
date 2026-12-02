@@ -1,5 +1,7 @@
 import { ArrowDown, CalendarCheck, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
+import { HeroVideo } from "@/components/home/HeroVideo";
+import { heroVideo } from "@/data/videos";
 import { withBasePath } from "@/lib/utils/publicPath";
 
 const heroSlides = [
@@ -32,6 +34,7 @@ export function Hero() {
             }}
           />
         ))}
+        <HeroVideo src={heroVideo.src} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" aria-hidden />
       <div className="relative z-10 flex min-h-[calc(100svh-72px)] items-center sm:min-h-[92vh]">

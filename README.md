@@ -98,6 +98,14 @@ TossPayments용 아래 API가 준비되어 있습니다.
 
 운영 전 TossPayments 계약·키 등록, 성공/실패 URL 확인, 웹훅 시크릿 검증과 실제 결제 시나리오 테스트가 필요합니다. 결제 금액은 클라이언트가 보낸 값을 믿지 않고 예약 문서의 `totalAmount`를 기준으로 검증합니다.
 
+## 사진·영상 관리
+
+- 메인 팝업: `src/data/mainPopup.ts` (`enabled`로 켜고 끄며, `id`를 바꾸면 '오늘 하루 그만보기'를 누른 방문자에게도 다시 보입니다)
+- 상품 카드 사진: `src/data/seedProducts.ts`의 `productImageById`. 공개 상품 API는 Firestore에 남은 예전 경로 대신 이 값을 사용하므로 사진만 바꿀 때는 재시드가 필요 없습니다.
+- 갤러리·주변 볼거리: `src/data/media.ts` (`public/images/choryang/gallery/<키>.webp` 1440px + `<키>-thumb.webp` 720×540)
+- 영상: `src/data/videos.ts`, 파일은 `public/videos/` (720p H.264, 음량 −14 LUFS), 포스터는 `public/videos/posters/`
+- 홈 히어로 배경 영상: `public/videos/hero-loop.mp4` (무음 15초 반복, 움직임 줄이기·데이터 절약 설정에서는 사진 슬라이드만 표시)
+
 ## 운영 전 확인 사항
 
 - 가격 범위 상품의 최종 금액 선택 방식

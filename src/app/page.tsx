@@ -1,11 +1,15 @@
-import { ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, CreditCard, MapPin, Phone, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, CreditCard, Film, MapPin, Phone, PlayCircle, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { FeaturedExperiences } from "@/components/home/FeaturedExperiences";
 import { Hero } from "@/components/home/Hero";
 import { MainPopup } from "@/components/home/MainPopup";
 import { NaverMap } from "@/components/common/NaverMap";
+import { PhotoGallery } from "@/components/common/PhotoGallery";
 import { SectionHeader } from "@/components/common/SectionHeader";
+import { VideoCard } from "@/components/common/VideoCard";
+import { nearbyPlaces, villageGallery } from "@/data/media";
 import { managerPhone, siteSettings } from "@/data/siteSettings";
+import { getVideo } from "@/data/videos";
 import { withBasePath } from "@/lib/utils/publicPath";
 
 const villageLocation = { lat: 35.1060526, lng: 127.9235548 };
@@ -50,6 +54,22 @@ export default function Home() {
           description="초량강 물가 체험부터 손으로 만드는 먹거리 체험까지, 실제 예약 가능한 프로그램을 먼저 확인해보세요."
         />
         <FeaturedExperiences />
+      </section>
+
+      <section className="bg-[#14341f] py-12 text-white sm:py-16" id="video">
+        <div className="section-shell grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9fd3c0] sm:text-sm sm:tracking-[0.2em]">Video</p>
+            <h2 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl md:text-4xl">영상으로 보는 초량마을</h2>
+            <p className="mt-3 text-[15px] leading-7 text-white/80 sm:text-base">
+              하늘에서 본 마을과 초량강, 교육장과 숙소, 식당과 축제장까지. 1분 40초 영상으로 마을 곳곳을 먼저 둘러보세요.
+            </p>
+            <Link href="/videos" className="mt-6 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-bold text-[#14341f] shadow-sm">
+              <Film className="h-5 w-5" /> 영상 모아보기
+            </Link>
+          </div>
+          <VideoCard video={getVideo("promo")} featured className="border-white/10" />
+        </div>
       </section>
 
       <section className="bg-[#eef7f5] py-12 sm:py-16">
@@ -119,29 +139,39 @@ export default function Home() {
       </section>
 
       <section className="section-shell py-12 sm:py-16">
-        <SectionHeader eyebrow="Village" title="마을 사진 갤러리" description="초량마을의 물길과 마을 풍경을 사진으로 둘러보세요." />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            "/images/choryang/village-view-01.jpg",
-            "/images/choryang/village-entrance-01.jpg",
-            "/images/choryang/education-center-01.jpg",
-          ].map((src) => (
-            <img key={src} src={withBasePath(src)} alt="다슬기초량마을 갤러리" className="h-64 w-full rounded-lg object-cover shadow-sm" />
-          ))}
-        </div>
+        <SectionHeader eyebrow="Village" title="마을 사진 갤러리" description="초량마을의 물길과 체험 현장, 마을 시설을 사진으로 둘러보세요. 사진을 누르면 크게 볼 수 있습니다." />
+        <PhotoGallery photos={villageGallery} className="mt-8 grid-cols-2 md:grid-cols-4" />
       </section>
 
       <section className="bg-[#f8f1e3] py-12 sm:py-16">
-        <div className="section-shell grid gap-6 md:grid-cols-3">
-          <div className="md:col-span-1">
-            <SectionHeader align="left" eyebrow="Nearby" title="주변 여행지와 함께" description="사천과 곤명면 여행길에 하루 체험 코스로 들르기 좋습니다." />
+        <div className="section-shell">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeader align="left" eyebrow="Nearby" title="주변 볼거리와 함께" description="체험 전후로 함께 둘러보기 좋은 곳들입니다. 영상으로 미리 만나 보세요." />
+            <Link href="/videos#nearby" className="inline-flex items-center gap-2 rounded-md border border-[#24573a] px-4 py-2 text-sm font-semibold text-[#24573a]">
+              영상 모아보기 <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          {["초량강 물길 산책", "곤양천 생태 관찰", "사천 가족 여행 코스"].map((item) => (
-            <div className="rounded-lg bg-white p-6 shadow-sm" key={item}>
-              <p className="font-bold text-[#24573a]">{item}</p>
-              <p className="mt-2 text-sm leading-6 text-[#5e665d]">체험 일정과 이동 시간을 고려해 단체 방문 전 문의해 주세요.</p>
-            </div>
-          ))}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {nearbyPlaces.map((place) => (
+              <Link
+                key={place.id}
+                href={`/videos#video-${place.videoId}`}
+                className="group overflow-hidden rounded-lg border border-[#e4d9c5] bg-white shadow-sm transition hover:shadow-md"
+              >
+                <div className="relative">
+                  <img src={withBasePath(place.photos[0].thumb ?? place.photos[0].src)} alt={place.photos[0].alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white">
+                    <PlayCircle className="h-4 w-4" aria-hidden /> 영상 보기
+                  </span>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-bold text-[#1e7894]">{place.kind}</p>
+                  <p className="mt-1 text-lg font-black text-[#203326] group-hover:text-[#24573a]">{place.name}</p>
+                  <p className="mt-1 text-sm leading-6 text-[#5e665d]">{place.summary}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

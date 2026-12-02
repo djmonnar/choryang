@@ -21,6 +21,7 @@ export function SiteFooter() {
             ["체험상품", "/experiences"],
             ["예약신청", "/reservation"],
             ["숙박·식사", "/stay-food"],
+            ["영상", "/videos"],
             ["오시는 길", "/location"],
             ["관리자", "/admin"],
             ["개인정보처리방침", "/privacy"],

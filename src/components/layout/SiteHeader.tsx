@@ -11,6 +11,7 @@ const navItems = [
   ["체험예약", "/reservation"],
   ["체험상품", "/experiences"],
   ["숙박·식사", "/stay-food"],
+  ["영상", "/videos"],
   ["오시는 길", "/location"],
   ["공지사항", "/notices"],
 ];
@@ -70,7 +71,7 @@ export function SiteHeader() {
             className="h-12 w-auto max-w-[210px] object-contain sm:h-14 sm:max-w-[270px]"
           />
         </Link>
-        <nav className="hidden items-center gap-8 text-sm font-semibold text-[#2f3b32] lg:flex" aria-label="주요 메뉴">
+        <nav className="hidden items-center gap-5 text-sm font-semibold text-[#2f3b32] lg:flex xl:gap-8" aria-label="주요 메뉴">
           {navItems.map(([label, href]) => (
             <Link key={href} href={href} className="hover:text-[#1e7894]">
               {label}

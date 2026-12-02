@@ -1,6 +1,8 @@
 import { CalendarCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PhotoGallery } from "@/components/common/PhotoGallery";
+import { productGalleries } from "@/data/media";
 import { seedProducts } from "@/data/seedProducts";
 import { formatPrice } from "@/lib/utils/format";
 import { withBasePath } from "@/lib/utils/publicPath";
@@ -48,6 +50,12 @@ export default async function ExperienceDetailPage({ params }: { params: Promise
           </Link>
         </section>
       </div>
+      {productGalleries[product.id] ? (
+        <section className="mt-12 border-t border-[#e4d9c5] pt-10">
+          <h2 className="text-2xl font-black">{product.name} 사진</h2>
+          <PhotoGallery photos={productGalleries[product.id]} showCaptions className="mt-6 grid-cols-2 md:grid-cols-4" />
+        </section>
+      ) : null}
     </main>
   );
 }

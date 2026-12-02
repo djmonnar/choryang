@@ -9,6 +9,8 @@ import type { Schedule } from "@/types/schedule";
 const PRODUCTS = "products";
 const SCHEDULES = "schedules";
 const retiredProducts = new Set<string>(retiredProductIds);
+// 상품 사진은 코드(public/images)와 함께 배포되므로, Firestore에 예전 경로가 남아 있어도 최신 사진을 보여줍니다.
+const seedImageById = new Map(seedProducts.map((product) => [product.id, product.imageUrl]));
 
 function canUseDevelopmentSeed() {
   return (
@@ -25,6 +27,7 @@ export async function listPublicProducts(): Promise<Product[]> {
 
   return snapshot.docs
     .map((doc) => ({ id: doc.id, ...doc.data() }) as Product)
+    .map((product) => ({ ...product, imageUrl: seedImageById.get(product.id) ?? product.imageUrl }))
     .filter((product) => product.visible && !retiredProducts.has(product.id))
     .sort((a, b) => a.sortOrder - b.sortOrder);
 }

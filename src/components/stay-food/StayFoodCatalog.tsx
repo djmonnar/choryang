@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarCheck, Loader2, Phone } from "lucide-react";
+import { CalendarCheck, Images, Loader2, Phone } from "lucide-react";
 import Link from "next/link";
+import { productGalleries } from "@/data/media";
 import { siteSettings } from "@/data/siteSettings";
 import { formatPrice } from "@/lib/utils/format";
 import { withBasePath } from "@/lib/utils/publicPath";
@@ -22,6 +23,11 @@ function ProductCard({ product, reservable }: { product: Product; reservable: bo
         </div>
         <p className="mt-2 font-black text-[#24573a]">{formatPrice(product)}</p>
         <p className="mt-3 text-sm leading-6 text-[#5c675f]">{product.description}</p>
+        {productGalleries[product.id] ? (
+          <Link href={`/experiences/${product.id}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#1e7894] hover:underline">
+            <Images className="h-4 w-4" /> 객실 사진 {productGalleries[product.id].length}장 보기
+          </Link>
+        ) : null}
         {reservable ? (
           <Link href={`/reservation?productId=${product.id}`} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#24573a] px-4 py-3 font-black text-white">
             <CalendarCheck className="h-5 w-5" /> 숙박 예약하기
